@@ -1,0 +1,561 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "SUD Mini Game"
+msgstr "SUD ミニゲーム"
+
+msgid "Convert Mini Game"
+msgstr "ミニゲームに変換"
+
+msgid "Include in package"
+msgstr "パッケージに含める"
+
+msgid "[SudExporter] Unity {0} is outside the supported versions ({1}). Switch to a supported editor before exporting."
+msgstr "[SudExporter] Unity {0} はサポート対象外です。サポート対象のバージョン（{1}）に切り替えてからエクスポートしてください。"
+
+msgid "SUD Mini Game Exporter"
+msgstr "SUD ミニゲームエクスポーター"
+
+msgid "Supported Unity versions: {0}\nCurrent editor: {1}\n\nWe recommend switching to a supported editor before exporting."
+msgstr "サポート対象の Unity バージョン：{0}\n現在のエディター：{1}\n\nサポート対象のバージョンに切り替えてからエクスポートすることをお勧めします。"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Unknown runtime log level."
+msgstr "不明なランタイムログレベルです。"
+
+msgid "Clear cache"
+msgstr "キャッシュ削除"
+
+msgid "Build settings"
+msgstr "ビルド設定"
+
+msgid "Development Build"
+msgstr "開発ビルド"
+
+msgid "iOS High Performance"
+msgstr "iOS 高性能モード"
+
+msgid "Optimize IL2CPP size"
+msgstr "IL2CPP サイズ最適化"
+
+msgid "Uses OptimizeSize (recommended) to generate about 15% less code. Turn this off to use OptimizeSpeed. Prefer OptimizeSpeed for frequent access to generic collections. HybridCLR requires OptimizeSpeed."
+msgstr "有効にすると OptimizeSize（推奨）を使用し、生成されるコードのサイズを約 15% 削減します。無効にすると OptimizeSpeed を使用します。ジェネリックコレクションに頻繁にアクセスする場合は OptimizeSpeed を推奨します。HybridCLR には OptimizeSpeed が必要です。"
+
+msgid "Runtime Log Level"
+msgstr "ランタイムログレベル"
+
+msgid "Color Space"
+msgstr "色空間"
+
+msgid "Exception Support"
+msgstr "例外サポート"
+
+msgid "Compression Format"
+msgstr "圧縮形式"
+
+msgid "Data Caching"
+msgstr "データキャッシュ"
+
+msgid "Startup loading screen"
+msgstr "起動時のロード画面"
+
+msgid "Background image"
+msgstr "背景画像"
+
+msgid "Browse"
+msgstr "参照"
+
+msgid "Select a startup background image"
+msgstr "起動時の背景画像を選択"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "A background image is required while the .data file downloads from the CDN. The image fills the screen and is cropped from the center. Width and height must each be 2048 pixels or less."
+msgstr "CDN から .data ファイルをダウンロードする間に表示する背景画像を設定してください。画像は縦横比を保ったまま画面全体に拡大・縮小され、中央を基準に切り抜かれます。幅と高さはそれぞれ 2048 ピクセル以下にしてください。"
+
+msgid "Background image not found: {0}"
+msgstr "背景画像が見つかりません：{0}"
+
+msgid "Unrecognized background image format: {0}"
+msgstr "背景画像の形式を認識できません：{0}"
+
+msgid "Failed to read the background image: {0}"
+msgstr "背景画像の読み込みに失敗しました：{0}"
+
+msgid "Game resources"
+msgstr "ゲームリソース"
+
+msgid "Use remote resources"
+msgstr "リモートリソースを使用"
+
+msgid "Startup data source"
+msgstr "起動データの取得元"
+
+msgid "Resource CDN URL"
+msgstr "リソースの CDN URL"
+
+msgid "The previous configuration contains two different CDN URLs. Confirm the game resource CDN URL before exporting again."
+msgstr "以前の設定に異なる CDN URL が 2 つあります。ゲームリソースの CDN URL を確認し、もう一度エクスポートしてください。"
+
+msgid "Startup downloads"
+msgstr "起動時の同時DL数"
+
+msgid "Maximum number of simultaneous downloads while Unity initializes."
+msgstr "Unity の初期化中に同時にダウンロードできるファイルの最大数です。"
+
+msgid "In-game downloads"
+msgstr "ゲーム中の同時DL数"
+
+msgid "Maximum number of simultaneous downloads after Unity is ready. Downloads already in progress continue."
+msgstr "Unity の初期化後に同時にダウンロードできるファイルの最大数です。進行中のダウンロードは継続します。"
+
+msgid "Bundle hash length"
+msgstr "Bundle ハッシュ長"
+
+msgid "Number of hexadecimal digits in the hash that your build tool adds to bundle filenames (default: 32). Used to identify and remove older versions of the same bundle. This setting does not generate hashes."
+msgstr "ビルドツールがバンドルのファイル名に追加するハッシュの 16 進数の桁数です（既定値は 32）。同名の古いバンドルを識別して削除するために使用します。ハッシュは生成しません。"
+
+msgid "Bundle hash length must be greater than zero."
+msgstr "バンドルのハッシュ長は 0 より大きい値にしてください。"
+
+msgid "Files to preload"
+msgstr "事前ダウンロード対象"
+
+msgid "Separate patterns with semicolons. Extensions are optional. After the build, each pattern selects the first matching exported StreamingAssets file in sorted order, including Addressables output. Patterns without a slash match filenames; patterns with a slash match relative paths. Matching is case-sensitive. The export fails if a pattern has no match."
+msgstr "複数のパターンはセミコロン (;) で区切ります。拡張子は省略できます。ビルド後に StreamingAssets 内のファイル（Addressables の出力を含む）を検索します。/ がない場合はファイル名、ある場合は相対パスを照合します。大文字と小文字を区別し、各パターンに一致するファイルを並べ替えて先頭の 1 件だけを選びます。一致するファイルがないパターンが 1 つでもあると、エクスポートに失敗します。"
+
+msgid "Leave empty to load files on demand. You can also edit the startup list in the exported preload_mainfest.json."
+msgstr "空欄にすると必要に応じてファイルを読み込みます。エクスポート後に preload_mainfest.json で起動時のリストを編集することもできます。"
+
+msgid "Scenes In Build ({0})"
+msgstr "対象シーン（{0}）"
+
+msgid "{0}: (Missing)"
+msgstr "{0}（見つかりません）"
+
+msgid "No scenes in the build. Add the open scenes."
+msgstr "ビルドにシーンがありません。開いているシーンを追加してください。"
+
+msgid "Add open scenes"
+msgstr "開いているシーンを追加"
+
+msgid "Output folder"
+msgstr "出力先"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Select Output Folder"
+msgstr "出力先フォルダーを選択"
+
+msgid "Invalid game resource CDN URL"
+msgstr "リソースの CDN URL が無効です"
+
+msgid "[SudExporter] Step 1: Building the Unity WebGL player…"
+msgstr "[SudExporter] ステップ 1：Unity WebGL プレイヤーをビルド中…"
+
+msgid "Export WebGL"
+msgstr "WebGL をエクスポート"
+
+msgid "[SudExporter] Texture subtarget: {0}"
+msgstr "[SudExporter] テクスチャ圧縮の対象：{0}"
+
+msgid "[SudExporter] Building to: {0}"
+msgstr "[SudExporter] ビルドの出力先：{0}"
+
+msgid "[SudExporter] WebGL build failed. Result: {0}. Errors: {1}."
+msgstr "[SudExporter] WebGL ビルドに失敗しました。結果：{0}、エラー数：{1}。"
+
+msgid "WebGL build failed. See the Console for details."
+msgstr "WebGL ビルドに失敗しました。コンソールを確認してください。"
+
+msgid "[SudExporter] WebGL build complete."
+msgstr "[SudExporter] WebGL ビルドが完了しました。"
+
+msgid "[SudExporter] Output: {0}"
+msgstr "[SudExporter] 出力フォルダー：{0}"
+
+msgid "[SudExporter] Step 2: Converting to SUD (main.js entry point)…"
+msgstr "[SudExporter] ステップ 2：SUD ミニゲームに変換中（エントリーポイントは main.js）…"
+
+msgid "[SudExporter] Export complete."
+msgstr "[SudExporter] エクスポートが完了しました。"
+
+msgid "[SudExporter] 🚀 Entry: main.js"
+msgstr "[SudExporter] 🚀 エントリーポイント：main.js"
+
+msgid "[SudExporter] Build mode: {0}"
+msgstr "[SudExporter] ビルドモード：{0}"
+
+msgid "[SudExporter] Runtime log level: {0}"
+msgstr "[SudExporter] ランタイムログレベル：{0}"
+
+msgid "Check that the startup data is accessible:\n{0}Build/{1}"
+msgstr "起動データにアクセスできることを確認してください：\n{0}Build/{1}"
+
+msgid "Upload Build/ and StreamingAssets/ from remote-assets to this CDN root"
+msgstr "remote-assets 内の Build/ と StreamingAssets/ をこの CDN ルートにアップロード"
+
+msgid "Upload Build/ from remote-assets to this CDN root"
+msgstr "remote-assets 内の Build/ をこの CDN ルートにアップロード"
+
+msgid "Upload StreamingAssets/ from remote-assets to this CDN root"
+msgstr "remote-assets 内の StreamingAssets/ をこの CDN ルートにアップロード"
+
+msgid "[SudExporter] 🌐 Upload {0} to CDN root: {1}"
+msgstr "[SudExporter] 🌐 {0} を CDN ルートにアップロードしてください：{1}"
+
+msgid "Export complete"
+msgstr "エクスポート完了"
+
+msgid "Main package:\n{0}\n\nResources to upload:\n{1}\n\n{2}:\n{3}{4}"
+msgstr "メインパッケージ：\n{0}\n\nアップロードするリソース：\n{1}\n\n{2}：\n{3}{4}"
+
+msgid "[SudExporter] Export failed: {0}"
+msgstr "[SudExporter] エクスポートに失敗しました：{0}"
+
+msgid "Export failed. See the Console for details."
+msgstr "エクスポートに失敗しました。コンソールを確認してください。"
+
+msgid "Enter a game resource CDN URL."
+msgstr "ゲームリソースの CDN URL を入力してください。"
+
+msgid "The game resource CDN URL must be a valid HTTP or HTTPS URL."
+msgstr "ゲームリソースの CDN URL には有効な http:// または https:// の URL を指定してください。"
+
+msgid "The CDN root URL cannot contain a query string or a fragment (#)."
+msgstr "CDN のルート URL にクエリ文字列やフラグメント (#) は使用できません。"
+
+msgid "Enter the CDN root URL, rather than the URL of a game.data, wasm, framework.js or loader.js file."
+msgstr "CDN のルート URL を入力してください。game.data、wasm、framework.js、loader.js のファイル URL は指定できません。"
+
+msgid "[SudExporter] Open folder failed: {0}"
+msgstr "[SudExporter] フォルダーを開けません：{0}"
+
+msgid "[SudExporter] Clearing build cache..."
+msgstr "[SudExporter] ビルドキャッシュを削除中…"
+
+msgid "[SudExporter] Cleared Unity BuildCache"
+msgstr "[SudExporter] Unity BuildCache を削除しました"
+
+msgid "[SudExporter] Cleared IL2CPP cache"
+msgstr "[SudExporter] IL2CPP キャッシュを削除しました"
+
+msgid "[SudExporter] Cleared WebGL player data cache"
+msgstr "[SudExporter] WebGL プレイヤーのデータキャッシュを削除しました"
+
+msgid "[SudExporter] Build cache cleared successfully"
+msgstr "[SudExporter] ビルドキャッシュを削除しました"
+
+msgid "Build cache cleared"
+msgstr "ビルドキャッシュを削除しました"
+
+msgid "[SudExporter] Failed to clear build cache: {0}"
+msgstr "[SudExporter] ビルドキャッシュの削除に失敗しました：{0}"
+
+msgid "Failed to clear cache"
+msgstr "キャッシュの削除に失敗しました"
+
+msgid "Texture Compression"
+msgstr "テクスチャ圧縮"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Save an open scene before adding it."
+msgstr "開いているシーンを保存してから追加してください。"
+
+msgid "All open scenes are already in the build."
+msgstr "開いているシーンはすべてビルドに含まれています。"
+
+msgid "No scenes are available to export. Add an open scene to the build first."
+msgstr "エクスポートできるシーンがありません。開いているシーンをビルドに追加してください。"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Development"
+msgstr "開発"
+
+msgid "Release"
+msgstr "リリース"
+
+msgid "Log"
+msgstr "ログ"
+
+msgid "Warn"
+msgstr "警告"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Gamma"
+msgstr "ガンマ"
+
+msgid "Linear"
+msgstr "リニア"
+
+msgid "Uninitialized"
+msgstr "未初期化"
+
+msgid "Generic"
+msgstr "汎用"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Explicitly Thrown Exceptions Only"
+msgstr "明示的にスローされた例外のみ"
+
+msgid "Full Without Stacktrace"
+msgstr "完全（スタックトレースなし）"
+
+msgid "Full With Stacktrace"
+msgstr "完全（スタックトレースあり）"
+
+msgid "Invalid export path."
+msgstr "出力先のパスが無効です。"
+
+msgid "WebGL directory not found: {0}"
+msgstr "WebGL フォルダーが見つかりません：{0}"
+
+msgid "Remote assets directory is required when CDN resources are exported."
+msgstr "CDN を使用する場合はリモートリソースのフォルダーを指定してください。"
+
+msgid "[SudTemplateConverter] Starting conversion..."
+msgstr "[SudTemplateConverter] 変換を開始します…"
+
+msgid "[SudTemplateConverter] Template source: {0}"
+msgstr "[SudTemplateConverter] テンプレートの取得元：{0}"
+
+msgid "[SudTemplateConverter] WebGL source: {0}"
+msgstr "[SudTemplateConverter] WebGL の取得元：{0}"
+
+msgid "[SudTemplateConverter] Minigame target: {0}"
+msgstr "[SudTemplateConverter] ミニゲームの出力先：{0}"
+
+msgid "Unity loader file not found in WebGL Build directory: {0}"
+msgstr "WebGL の Build フォルダーに Unity ローダーが見つかりません：{0}"
+
+msgid "Unity data file not found in WebGL Build directory."
+msgstr "WebGL の Build フォルダーに Unity データファイルが見つかりません。"
+
+msgid "[SudTemplateConverter] ✅ Copied sud-game-kit"
+msgstr "[SudTemplateConverter] ✅ sud-game-kit をコピーしました"
+
+msgid "[SudTemplateConverter] ✅ Created default manifest.json"
+msgstr "[SudTemplateConverter] ✅ 既定の manifest.json を作成しました"
+
+msgid "[SudTemplateConverter] ✅ Conversion completed successfully!"
+msgstr "[SudTemplateConverter] ✅ 変換が完了しました！"
+
+msgid "[SudTemplateConverter] Output: {0}"
+msgstr "[SudTemplateConverter] 出力フォルダー：{0}"
+
+msgid "[SudTemplateConverter] Entry: main.js"
+msgstr "[SudTemplateConverter] エントリーポイント：main.js"
+
+msgid "Set a startup background image when loading .data from the CDN."
+msgstr "CDN から .data を読み込む場合は起動時の背景画像を設定してください。"
+
+msgid "Startup loading cover image not found: {0}"
+msgstr "起動時の背景画像が見つかりません：{0}"
+
+msgid "Startup loading cover image format is invalid: {0}"
+msgstr "起動時の背景画像の形式が無効です：{0}"
+
+msgid "The cover image width and height must each be {0} pixels or less."
+msgstr "背景画像の幅と高さはそれぞれ {0} ピクセル以下にしてください"
+
+msgid "[SudTemplateConverter] Step 1: Copying template files from sud-default/"
+msgstr "[SudTemplateConverter] ステップ 1：sud-default/ からテンプレートファイルをコピー中"
+
+msgid "[SudTemplateConverter] ✅ Copied SUD/"
+msgstr "[SudTemplateConverter] ✅ SUD/ をコピーしました"
+
+msgid "{0} not found in template: {1}"
+msgstr "テンプレートに {0} が見つかりません：{1}"
+
+msgid "[SudTemplateConverter] ✅ Copied {0}"
+msgstr "[SudTemplateConverter] ✅ {0} をコピーしました"
+
+msgid "[SudTemplateConverter] Step 3: Replacing placeholders in main.js"
+msgstr "[SudTemplateConverter] ステップ 3：main.js のプレースホルダーを置換中"
+
+msgid "main.js not found: {0}"
+msgstr "main.js が見つかりません：{0}"
+
+msgid "[SudTemplateConverter] ✅ Placeholders replaced. Size: {0} -> {1}"
+msgstr "[SudTemplateConverter] ✅ プレースホルダーを置換しました。長さ：{0} → {1}"
+
+msgid "[SudTemplateConverter] ✅ Copied startup loading cover: images/{0}"
+msgstr "[SudTemplateConverter] ✅ 起動時の背景画像をコピーしました：images/{0}"
+
+msgid "[SudTemplateConverter] Step 4: Copying Build files"
+msgstr "[SudTemplateConverter] ステップ 4：Build ファイルをコピー中"
+
+msgid "Build directory not found: {0}"
+msgstr "Build フォルダーが見つかりません：{0}"
+
+msgid "[SudTemplateConverter] ✅ Copied Build directory"
+msgstr "[SudTemplateConverter] ✅ Build フォルダーをコピーしました"
+
+msgid "[SudTemplateConverter] ✅ Copied remote Unity data: {0}"
+msgstr "[SudTemplateConverter] ✅ リモート用の Unity データをコピーしました：{0}"
+
+msgid "SUD Build directory not found: {0}"
+msgstr "SUD の Build フォルダーが見つかりません：{0}"
+
+msgid "SUD Build file missing after copy: {0}"
+msgstr "コピー後に SUD の Build ファイルが見つかりません：{0}"
+
+msgid "[SudTemplateConverter] ✅ Verified SUD Build files match WebGL Build files"
+msgstr "[SudTemplateConverter] ✅ SUD と WebGL の Build ファイルが一致することを確認しました"
+
+msgid "Invalid StreamingAssets relative path: {0}"
+msgstr "StreamingAssets の相対パスが無効です：{0}"
+
+msgid "StreamingAssets path traversal is not allowed: {0}"
+msgstr "StreamingAssets のパスがリソースフォルダーの外を指しています：{0}"
+
+msgid "Predownload concurrency must be between 1 and 10."
+msgstr "事前ダウンロードの同時実行数は 1～10 の範囲で指定してください。"
+
+msgid "Duplicate preload resource ID: {0}"
+msgstr "事前ダウンロード対象のリソース ID が重複しています：{0}"
+
+msgid "[SudTemplateConverter] Preload resources matched by this build ({0}):\n{1}"
+msgstr "[SudTemplateConverter] 今回のビルドで事前ダウンロードの条件に一致したリソース（{0} 件）：\n{1}"
+
+msgid "Enter at least one filename or relative path to preload."
+msgstr "事前ダウンロードするファイル名または相対パスを 1 つ以上入力してください。"
+
+msgid "StreamingAssets directory not found: {0}"
+msgstr "StreamingAssets フォルダーが見つかりません：{0}"
+
+msgid "No StreamingAssets file matches the preload pattern “{0}”."
+msgstr "事前ダウンロードのパターン「{0}」に一致するファイルが StreamingAssets にありません。"
+
+msgid "[SudTemplateConverter] ✅ Exported {0} in {1}"
+msgstr "[SudTemplateConverter] ✅ {0} を {1} にエクスポートしました"
+
+msgid "[SudTemplateConverter] Found artifacts: data={0}, framework={1}, loader={2}, wasm={3}"
+msgstr "[SudTemplateConverter] ビルド成果物が見つかりました：data={0}、framework={1}、loader={2}、wasm={3}"
+
+msgid "Unexpected WebGL Build artifact name: {0}"
+msgstr "WebGL ビルドのファイル名が想定と異なります：{0}"
+
+msgid "Missing WebGL Build file with suffix {0} in {1}."
+msgstr "{1} に末尾が {0} の WebGL ビルドファイルが見つかりません。"
+
+msgid "Expected one WebGL Build file with suffix {0} in {1}, but found {2}: {3}"
+msgstr "{1} に末尾が {0} の WebGL ビルドファイルが 1 件必要ですが、{2} 件見つかりました：{3}"
+
+msgid "WebGL Build files must share a base name. Expected {0}, found {1}."
+msgstr "WebGL ビルドファイルのベース名を統一してください。想定：{0}、実際：{1}。"
+
+msgid "SUD Build file differs from WebGL source: {0}. Source: {1}. Target: {2}."
+msgstr "SUD ビルドファイルが WebGL の元ファイルと一致しません：{0}。コピー元：{1}。コピー先：{2}。"
+
+msgid "WebGL Build directory not found: {0}"
+msgstr "WebGL の Build フォルダーが見つかりません：{0}"
+
+msgid "[SudExporter] Wrote game kit config: {0}"
+msgstr "[SudExporter] game kit の設定を書き込みました：{0}"
+
+msgid "Duplicate JSON member in {0}."
+msgstr "{0} に重複する JSON フィールドがあります。"
+
+msgid "Missing {0} in {1}."
+msgstr "{1} に {0} がありません。"
+
+msgid "[SudExporter] Wrote SUD game kit config: {0}"
+msgstr "[SudExporter] SUD game kit の設定を書き込みました：{0}"
+
+msgid "Invalid symbols function index: {0}"
+msgstr "シンボルテーブルの関数インデックスが無効です：{0}"
+
+msgid "Duplicate symbols function index: {0}"
+msgstr "シンボルテーブルの関数インデックスが重複しています：{0}"
+
+msgid "Invalid symbols value at function index: {0}"
+msgstr "シンボルテーブルの関数インデックス {0} の値が無効です。"
+
+msgid "Function count mismatch: symbols={0}, wasm={1}."
+msgstr "関数の数が一致しません。シンボルテーブル：{0} 件、wasm：{1} 件。"
+
+msgid "Missing function index in symbols: {0}"
+msgstr "シンボルテーブルに関数インデックスがありません：{0}"
+
+msgid "WebGL symbols file not found."
+msgstr "WebGL シンボルファイルが見つかりません。"
+
+msgid "Symbols must be a JSON object."
+msgstr "シンボルテーブルは JSON オブジェクトである必要があります。"
+
+msgid "Unexpected content after the symbols object."
+msgstr "シンボルテーブルのオブジェクトの後に予期しない内容があります。"
+
+msgid "[SudExporter] WebGL Emscripten arguments: {0}"
+msgstr "[SudExporter] WebGL Emscripten 引数：{0}"
+
+msgid "[SudExporter] IL2CPP code generation: {0}"
+msgstr "[SudExporter] IL2CPP コード生成モード：{0}"
+
+msgid "Cannot merge required exports into an EXPORTED_FUNCTIONS response file: {0}"
+msgstr "必要なエクスポート項目を EXPORTED_FUNCTIONS レスポンスファイルに統合できません：{0}"
+
+msgid "Unterminated quote in WebGL Emscripten arguments."
+msgstr "WebGL Emscripten 引数の引用符が閉じられていません。"
+
+msgid "WebAssembly file not found."
+msgstr "WebAssembly ファイルが見つかりません。"
+
+msgid "Invalid WebAssembly magic header."
+msgstr "WebAssembly ヘッダーのマジックナンバーが無効です。"
+
+msgid "Invalid WebAssembly section size."
+msgstr "WebAssembly セクションのサイズが無効です。"
+
+msgid "Invalid wasm name subsection size."
+msgstr "wasm の名前サブセクションのサイズが無効です。"
+
+msgid "Invalid wasm import section."
+msgstr "wasm のインポートセクションが無効です。"
+
+msgid "Invalid unsigned LEB128 value."
+msgstr "符号なし LEB128 の値が無効です。"
+
+msgid "Unsupported wasm import kind: {0}"
+msgstr "サポートされていない wasm インポート型です：{0}"
+
+msgid "Unexpected end of WebAssembly data."
+msgstr "WebAssembly データが途中で終了しました。"
+
+msgid "Build file changed while reading: {0}"
+msgstr "読み込み中にビルドファイルが変更されました：{0}"
+
+msgid "Cannot migrate {0}. Keep the original asset and resave it as text with the previous plugin version."
+msgstr "{0} を移行できません。元の設定アセットを保持し、以前のバージョンのプラグインでテキスト形式に保存し直してください。"
+
+msgid "The SUD plugin is missing its Runtime directory: {0}"
+msgstr "SUD プラグインに Runtime フォルダーがありません：{0}"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+msgid "Succeeded"
+msgstr "成功"
+
+msgid "Unknown"
+msgstr "不明"

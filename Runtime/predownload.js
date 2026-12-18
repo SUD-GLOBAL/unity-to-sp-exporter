@@ -1,4 +1,4 @@
-(function (global) {
+(function (global, module) {
     "use strict";
 
     // Keep the adapter's transport before installing the preload interceptor.
@@ -318,9 +318,7 @@
     }
     global.XMLHttpRequest = PreloadXHR;
 
-    // 与 startup_loading.js 一样，通过 window 提供启动接口；宿主 require 不提供 CommonJS module。
-    // 资源表、下载任务和缓存仍保存在上面的闭包内。
-    window.sudPredownloadRuntime = {
+    module.exports = {
         ready: ready,
         streamingAssetsUrl: manifest.cdnBaseUrl ? manifest.cdnBaseUrl + "StreamingAssets" : "StreamingAssets",
         setPreloadList: setPreloadList,
@@ -338,4 +336,5 @@
             pumpQueue();
         },
     };
-})(typeof window !== "undefined" ? window : globalThis);
+    return module.exports;
+})(typeof window !== "undefined" ? window : globalThis, typeof module === "undefined" ? {} : module);

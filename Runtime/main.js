@@ -1,6 +1,6 @@
-window.require("api-bridge.js");
-window.require("unity_adapter.js");
-window.require("sud-wasm-startup.js");
+require("./api-bridge.js");
+require("./unity_adapter.js");
+require("./sud-wasm-startup.js");
 
 window.ENVIRONMENT_IS_PTHREAD = true;
 
@@ -16,60 +16,26 @@ document.body.appendChild(_onScreenCanvas);
 _onScreenCanvas.width = window.innerWidth;
 _onScreenCanvas.height = window.innerHeight;
 
-// 启动 loading 定制入口。
-// .data 使用 CDN 时必须配置背景图，导出前由插件校验。
-const startupLoadingCoverUrl = "$STARTUP_LOADING_COVER_URL";
 const useRemoteResources = $USE_REMOTE_RESOURCES;
 const useRemoteData = useRemoteResources && $USE_REMOTE_DATA;
-const unityDataFile = { md5: "$DATA_FILE_MD5", size: $DATA_FILE_SIZE };
-let predownloadManager = null;
-if (useRemoteResources) {
-    if (useRemoteData) window.require("startup_loading.js");
-    window.require("predownload.js");
-    predownloadManager = window.sudPredownloadRuntime;
+
+let startupLoading = null;
+if (useRemoteData) {
+    const { createStartupLoading } = require("./startup_loading.js");
+    startupLoading = createStartupLoading({
+        coverUrl: "$STARTUP_LOADING_COVER_URL",
+        dataFile: { md5: "$DATA_FILE_MD5", size: $DATA_FILE_SIZE },
+    });
 }
-const startupLoadingConfig = {
-    maxCoverSize: 2048,
-    designWidth: 0,
-    designHeight: 0,
-    scaleMode: "",
-    textConfig: {
-        style: {
-            bottomRatio: 0.13,
-            heightRatio: 0.04,
-            widthRatio: 0.9,
-            lineHeightRatio: 0.04,
-            color: "#ffffff",
-            fontSizeRatio: 0.026,
-        },
-    },
-    barConfig: {
-        style: {
-            horizontalMarginRatio: 0.05,
-            heightRatio: 0.018,
-            paddingRatio: 0.003,
-            bottomRatio: 0.09,
-            backgroundColor: "#07C160",
-        },
-    },
-};
+
+let predownloadManager = useRemoteResources ? require("./predownload.js") : null;
 
 // Unity Instance Configuration
 let buildUrl = "Build/";
 let loaderUrl = buildUrl + "$LOADER_FILENAME";
-let remoteDataPreparer = useRemoteData ? window.createRemoteDataPreparer(unityDataFile) : null;
-let startupLoading = useRemoteData ? window.createStartupLoading({
-    canvas: _onScreenCanvas,
-    coverUrl: startupLoadingCoverUrl,
-    config: startupLoadingConfig,
-    remoteDataPreparer: remoteDataPreparer,
-}) : null;
-let unityFramesEnabled = !startupLoading;
-
 let config = {
-    sudSystemInfoContext: startupLoading ? startupLoading.systemInfoContext : null,
-    // Initialization continues while Loading owns the screen; game frames start after 100%.
-    preMainLoop: function () { return unityFramesEnabled; },
+    // For remote .data, the 100% frame releases Unity's main loop.
+    preMainLoop: function () { return !useRemoteData; },
     dataUrl: "$DATA_URL",
     frameworkUrl: buildUrl + "$FRAMEWORK_FILENAME",
     codeUrl: buildUrl + "$CODE_FILENAME",
@@ -101,11 +67,17 @@ let config = {
     },
 };
 
+function failStartup(error) {
+    const message = error && (error.message || error.errMsg) || String(error);
+    console.error("[SUD] Unity startup failed: " + message);
+    startupLoading?.hide();
+    startupLoading = null;
+    predownloadManager = null;
+}
+
 async function startUnity() {
-    let startupFailed = false;
     try {
-        if (startupLoading) await startupLoading.show();
-        window.require(loaderUrl);
+        require("./" + loaderUrl);
         let dataReady = Promise.resolve();
         if (startupLoading) {
             const data = startupLoading.downloadData(config.dataUrl);
@@ -113,42 +85,43 @@ async function startUnity() {
             dataReady = data.ready;
         }
         if (predownloadManager) {
-            dataReady.then(() => predownloadManager.ready).then(() => {
-                if (!startupFailed) predownloadManager.start();
-            }).catch((error) => {
-                console.error("[SUDPredownload] start failed", error);
-            });
+            Promise.all([dataReady, predownloadManager.ready])
+                .then(() => predownloadManager?.start())
+                .catch(error => console.error("[SUDPredownload] start failed", error));
         }
-        const unityReady = createUnityInstance(_onScreenCanvas, config, (progress) => {
+        const unityReady = window.createUnityInstance(_onScreenCanvas, config, (progress) => {
             console.log("progress", 100 * progress + "%");
             if (startupLoading) {
                 startupLoading.setUnityProgress(progress);
             }
         });
-        await Promise.all([dataReady, unityReady]);
-        if (predownloadManager) {
-            predownloadManager.setUnityReady();
-        }
-        if (startupLoading) {
-            await startupLoading.finish();
+        const [, unityInstance] = await Promise.all([dataReady, unityReady]);
+        predownloadManager?.setUnityReady();
+        startupLoading?.finish(() => {
             startupLoading.hide();
-            unityFramesEnabled = true;
-        }
+            startupLoading = null;
+            // The loader copies config into Module; the running player reads its hook here.
+            delete unityInstance.Module.preMainLoop;
+        });
     } catch (error) {
-        startupFailed = true;
-        if (remoteDataPreparer) remoteDataPreparer.abort();
-        // 原生控制台序列化 Error 时可能只显示 {}，必须显式输出错误文字。
-        const message = error && (error.message || error.errMsg) || String(error);
-        console.error("[SUD] Unity startup failed: " + message);
+        failStartup(error);
     }
 }
 
-let gameStarted = false;
-function startGame() {
-    if (gameStarted) return;
-    gameStarted = true;
+if (startupLoading) {
+    let startTimer;
+    try {
+        // Let Runtime present the first Loading frame before the Unity loader starts.
+        startupLoading.show(
+            () => { startTimer = setTimeout(startUnity, 0); },
+            error => {
+                clearTimeout(startTimer);
+                failStartup(error);
+            }
+        );
+    } catch (error) {
+        failStartup(error);
+    }
+} else {
     startUnity();
 }
-
-// 自定义启动时替换下面的 startGame()；等待 predownloadManager.ready 后设置列表，再调用 startGame()。
-startGame();

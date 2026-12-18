@@ -1,4 +1,5 @@
 <linker>
-  <assembly fullname="SUD" preserve="all" ignoreIfMissing="1"/>
+  <!-- Generated from the Runtime assembly definition. -->
+  <assembly fullname="SUD" preserve="all"/>
   <assembly fullname="Sud.UnityExporter.Runtime" preserve="all"/>
 </linker>

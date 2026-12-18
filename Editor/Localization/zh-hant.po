@@ -1,0 +1,561 @@
+msgid ""
+msgstr ""
+"Language: zh-hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "SUD Mini Game"
+msgstr "SUD 小遊戲"
+
+msgid "Convert Mini Game"
+msgstr "轉換小遊戲"
+
+msgid "Include in package"
+msgstr "包含在套件中"
+
+msgid "[SudExporter] Unity {0} is outside the supported versions ({1}). Switch to a supported editor before exporting."
+msgstr "[SudExporter] 目前的 Unity 版本 {0} 不在支援範圍內。建議切換至支援的版本（{1}）後再匯出。"
+
+msgid "SUD Mini Game Exporter"
+msgstr "SUD 小遊戲匯出工具"
+
+msgid "Supported Unity versions: {0}\nCurrent editor: {1}\n\nWe recommend switching to a supported editor before exporting."
+msgstr "支援的 Unity 版本：{0}\n目前的編輯器版本：{1}\n\n建議切換至支援的版本後再匯出。"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Unknown runtime log level."
+msgstr "未知的執行階段日誌等級。"
+
+msgid "Clear cache"
+msgstr "清除快取"
+
+msgid "Build settings"
+msgstr "建置設定"
+
+msgid "Development Build"
+msgstr "開發版建置"
+
+msgid "iOS High Performance"
+msgstr "iOS高效能模式"
+
+msgid "Optimize IL2CPP size"
+msgstr "縮減 IL2CPP 程式碼"
+
+msgid "Uses OptimizeSize (recommended) to generate about 15% less code. Turn this off to use OptimizeSpeed. Prefer OptimizeSpeed for frequent access to generic collections. HybridCLR requires OptimizeSpeed."
+msgstr "啟用後會使用 OptimizeSize（建議），產生的程式碼約可減少 15%。停用後會使用 OptimizeSpeed。若經常存取泛型集合，建議選用 OptimizeSpeed。使用 HybridCLR 時必須選用 OptimizeSpeed。"
+
+msgid "Runtime Log Level"
+msgstr "執行階段日誌等級"
+
+msgid "Color Space"
+msgstr "色彩空間"
+
+msgid "Exception Support"
+msgstr "例外狀況支援"
+
+msgid "Compression Format"
+msgstr "壓縮格式"
+
+msgid "Data Caching"
+msgstr "資料快取"
+
+msgid "Startup loading screen"
+msgstr "啟動載入畫面"
+
+msgid "Background image"
+msgstr "背景圖片"
+
+msgid "Browse"
+msgstr "瀏覽"
+
+msgid "Select a startup background image"
+msgstr "選擇啟動時的背景圖片"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "A background image is required while the .data file downloads from the CDN. The image fills the screen and is cropped from the center. Width and height must each be 2048 pixels or less."
+msgstr "透過 CDN 下載 .data 檔案時，須設定啟動載入畫面的背景圖片。圖片會等比例填滿螢幕並置中裁切，寬度和高度均不得超過 2048 像素。"
+
+msgid "Background image not found: {0}"
+msgstr "找不到背景圖片：{0}"
+
+msgid "Unrecognized background image format: {0}"
+msgstr "無法辨識背景圖片格式：{0}"
+
+msgid "Failed to read the background image: {0}"
+msgstr "讀取背景圖片失敗：{0}"
+
+msgid "Game resources"
+msgstr "遊戲資源"
+
+msgid "Use remote resources"
+msgstr "使用遠端資源"
+
+msgid "Startup data source"
+msgstr "啟動資料來源"
+
+msgid "Resource CDN URL"
+msgstr "遊戲資源 CDN 網址"
+
+msgid "The previous configuration contains two different CDN URLs. Confirm the game resource CDN URL before exporting again."
+msgstr "舊設定中的兩個 CDN 網址不同。請確認目前的遊戲資源 CDN 網址後再重新匯出。"
+
+msgid "Startup downloads"
+msgstr "啟動時同時下載數"
+
+msgid "Maximum number of simultaneous downloads while Unity initializes."
+msgstr "Unity 初始化期間可同時下載的檔案數量上限。"
+
+msgid "In-game downloads"
+msgstr "遊戲中同時下載數"
+
+msgid "Maximum number of simultaneous downloads after Unity is ready. Downloads already in progress continue."
+msgstr "Unity 初始化完成後可同時下載的檔案數量上限。已開始的下載會繼續執行。"
+
+msgid "Bundle hash length"
+msgstr "Bundle 雜湊長度"
+
+msgid "Number of hexadecimal digits in the hash that your build tool adds to bundle filenames (default: 32). Used to identify and remove older versions of the same bundle. This setting does not generate hashes."
+msgstr "請輸入建置工具在 Bundle 檔名中加入的雜湊值位數（十六進位，預設為 32）。此設定僅用於辨識及清除同名的舊版本，不會產生雜湊值。"
+
+msgid "Bundle hash length must be greater than zero."
+msgstr "Bundle 雜湊長度必須大於 0。"
+
+msgid "Files to preload"
+msgstr "預先下載的檔案"
+
+msgid "Separate patterns with semicolons. Extensions are optional. After the build, each pattern selects the first matching exported StreamingAssets file in sorted order, including Addressables output. Patterns without a slash match filenames; patterns with a slash match relative paths. Matching is case-sensitive. The export fails if a pattern has no match."
+msgstr "以分號 (;) 分隔多個關鍵字，可省略副檔名。建置後會比對匯出的 StreamingAssets 檔案（含 Addressables 建置結果）。不含 / 時比對檔名，含 / 時比對相對路徑。比對時區分大小寫，每個關鍵字取排序後第一個符合的檔案。若有關鍵字找不到符合的檔案，匯出就會失敗。"
+
+msgid "Leave empty to load files on demand. You can also edit the startup list in the exported preload_mainfest.json."
+msgstr "留空時會視需要載入檔案。也可以在匯出的 preload_mainfest.json 中編輯啟動清單。"
+
+msgid "Scenes In Build ({0})"
+msgstr "建置中的場景（{0}）"
+
+msgid "{0}: (Missing)"
+msgstr "{0}（遺失）"
+
+msgid "No scenes in the build. Add the open scenes."
+msgstr "建置清單中沒有場景。請加入目前開啟的場景。"
+
+msgid "Add open scenes"
+msgstr "加入已開啟的場景"
+
+msgid "Output folder"
+msgstr "匯出路徑"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Select Output Folder"
+msgstr "選擇匯出目錄"
+
+msgid "Invalid game resource CDN URL"
+msgstr "遊戲資源 CDN 網址無效"
+
+msgid "[SudExporter] Step 1: Building the Unity WebGL player…"
+msgstr "[SudExporter] 步驟 1：正在建置 Unity WebGL 播放器…"
+
+msgid "Export WebGL"
+msgstr "匯出 WebGL"
+
+msgid "[SudExporter] Texture subtarget: {0}"
+msgstr "[SudExporter] 紋理壓縮目標：{0}"
+
+msgid "[SudExporter] Building to: {0}"
+msgstr "[SudExporter] 正在建置至：{0}"
+
+msgid "[SudExporter] WebGL build failed. Result: {0}. Errors: {1}."
+msgstr "[SudExporter] WebGL 建置失敗。結果：{0}，錯誤數：{1}。"
+
+msgid "WebGL build failed. See the Console for details."
+msgstr "WebGL 建置失敗。請查看主控台。"
+
+msgid "[SudExporter] WebGL build complete."
+msgstr "[SudExporter] WebGL 建置完成。"
+
+msgid "[SudExporter] Output: {0}"
+msgstr "[SudExporter] 輸出目錄：{0}"
+
+msgid "[SudExporter] Step 2: Converting to SUD (main.js entry point)…"
+msgstr "[SudExporter] 步驟 2：正在轉換為 SUD 小遊戲（進入點為 main.js）…"
+
+msgid "[SudExporter] Export complete."
+msgstr "[SudExporter] 匯出完成。"
+
+msgid "[SudExporter] 🚀 Entry: main.js"
+msgstr "[SudExporter] 🚀 進入點：main.js"
+
+msgid "[SudExporter] Build mode: {0}"
+msgstr "[SudExporter] 建置模式：{0}"
+
+msgid "[SudExporter] Runtime log level: {0}"
+msgstr "[SudExporter] 執行階段日誌等級：{0}"
+
+msgid "Check that the startup data is accessible:\n{0}Build/{1}"
+msgstr "請確認可存取啟動資料：\n{0}Build/{1}"
+
+msgid "Upload Build/ and StreamingAssets/ from remote-assets to this CDN root"
+msgstr "將 remote-assets 中的 Build/ 和 StreamingAssets/ 上傳至此 CDN 根網址"
+
+msgid "Upload Build/ from remote-assets to this CDN root"
+msgstr "將 remote-assets 中的 Build/ 上傳至此 CDN 根網址"
+
+msgid "Upload StreamingAssets/ from remote-assets to this CDN root"
+msgstr "將 remote-assets 中的 StreamingAssets/ 上傳至此 CDN 根網址"
+
+msgid "[SudExporter] 🌐 Upload {0} to CDN root: {1}"
+msgstr "[SudExporter] 🌐 請將 {0} 上傳至 CDN 根網址：{1}"
+
+msgid "Export complete"
+msgstr "匯出完成"
+
+msgid "Main package:\n{0}\n\nResources to upload:\n{1}\n\n{2}:\n{3}{4}"
+msgstr "主套件目錄：\n{0}\n\n需要上傳的資源：\n{1}\n\n{2}：\n{3}{4}"
+
+msgid "[SudExporter] Export failed: {0}"
+msgstr "[SudExporter] 匯出失敗：{0}"
+
+msgid "Export failed. See the Console for details."
+msgstr "匯出失敗。請查看主控台。"
+
+msgid "Enter a game resource CDN URL."
+msgstr "請輸入遊戲資源 CDN 網址。"
+
+msgid "The game resource CDN URL must be a valid HTTP or HTTPS URL."
+msgstr "請輸入有效的 http:// 或 https:// 遊戲資源 CDN 網址。"
+
+msgid "The CDN root URL cannot contain a query string or a fragment (#)."
+msgstr "CDN 根網址不得包含查詢參數或片段識別碼 (#)。"
+
+msgid "Enter the CDN root URL, rather than the URL of a game.data, wasm, framework.js or loader.js file."
+msgstr "請輸入 CDN 根網址，請勿填入 game.data、wasm、framework.js 或 loader.js 的檔案網址。"
+
+msgid "[SudExporter] Open folder failed: {0}"
+msgstr "[SudExporter] 無法開啟目錄：{0}"
+
+msgid "[SudExporter] Clearing build cache..."
+msgstr "[SudExporter] 正在清除建置快取…"
+
+msgid "[SudExporter] Cleared Unity BuildCache"
+msgstr "[SudExporter] 已清除 Unity BuildCache"
+
+msgid "[SudExporter] Cleared IL2CPP cache"
+msgstr "[SudExporter] 已清除 IL2CPP 快取"
+
+msgid "[SudExporter] Cleared WebGL player data cache"
+msgstr "[SudExporter] 已清除 WebGL 播放器資料快取"
+
+msgid "[SudExporter] Build cache cleared successfully"
+msgstr "[SudExporter] 建置快取已清除"
+
+msgid "Build cache cleared"
+msgstr "建置快取已清除"
+
+msgid "[SudExporter] Failed to clear build cache: {0}"
+msgstr "[SudExporter] 清除建置快取失敗：{0}"
+
+msgid "Failed to clear cache"
+msgstr "清除快取失敗"
+
+msgid "Texture Compression"
+msgstr "紋理壓縮"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Save an open scene before adding it."
+msgstr "請先儲存已開啟的場景，再將其加入建置清單。"
+
+msgid "All open scenes are already in the build."
+msgstr "所有已開啟的場景都已加入建置清單。"
+
+msgid "No scenes are available to export. Add an open scene to the build first."
+msgstr "沒有可匯出的場景。請先將已開啟的場景加入建置清單。"
+
+msgid "Export"
+msgstr "匯出"
+
+msgid "Development"
+msgstr "開發"
+
+msgid "Release"
+msgstr "發行"
+
+msgid "Log"
+msgstr "一般日誌"
+
+msgid "Warn"
+msgstr "警告"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Gamma"
+msgstr "伽瑪"
+
+msgid "Linear"
+msgstr "線性"
+
+msgid "Uninitialized"
+msgstr "未初始化"
+
+msgid "Generic"
+msgstr "通用"
+
+msgid "None"
+msgstr "無"
+
+msgid "Explicitly Thrown Exceptions Only"
+msgstr "僅限明確擲回的例外狀況"
+
+msgid "Full Without Stacktrace"
+msgstr "完整支援（不含堆疊追蹤）"
+
+msgid "Full With Stacktrace"
+msgstr "完整支援（含堆疊追蹤）"
+
+msgid "Invalid export path."
+msgstr "匯出路徑無效。"
+
+msgid "WebGL directory not found: {0}"
+msgstr "找不到 WebGL 目錄：{0}"
+
+msgid "Remote assets directory is required when CDN resources are exported."
+msgstr "使用 CDN 時須指定遠端資源目錄。"
+
+msgid "[SudTemplateConverter] Starting conversion..."
+msgstr "[SudTemplateConverter] 開始轉換…"
+
+msgid "[SudTemplateConverter] Template source: {0}"
+msgstr "[SudTemplateConverter] 範本來源：{0}"
+
+msgid "[SudTemplateConverter] WebGL source: {0}"
+msgstr "[SudTemplateConverter] WebGL 來源：{0}"
+
+msgid "[SudTemplateConverter] Minigame target: {0}"
+msgstr "[SudTemplateConverter] 小遊戲輸出目錄：{0}"
+
+msgid "Unity loader file not found in WebGL Build directory: {0}"
+msgstr "在 WebGL Build 目錄中找不到 Unity 載入器：{0}"
+
+msgid "Unity data file not found in WebGL Build directory."
+msgstr "在 WebGL Build 目錄中找不到 Unity 資料檔案。"
+
+msgid "[SudTemplateConverter] ✅ Copied sud-game-kit"
+msgstr "[SudTemplateConverter] ✅ 已複製 sud-game-kit"
+
+msgid "[SudTemplateConverter] ✅ Created default manifest.json"
+msgstr "[SudTemplateConverter] ✅ 已建立預設的 manifest.json"
+
+msgid "[SudTemplateConverter] ✅ Conversion completed successfully!"
+msgstr "[SudTemplateConverter] ✅ 轉換完成！"
+
+msgid "[SudTemplateConverter] Output: {0}"
+msgstr "[SudTemplateConverter] 輸出目錄：{0}"
+
+msgid "[SudTemplateConverter] Entry: main.js"
+msgstr "[SudTemplateConverter] 進入點：main.js"
+
+msgid "Set a startup background image when loading .data from the CDN."
+msgstr "透過 CDN 載入 .data 時須設定啟動背景圖片。"
+
+msgid "Startup loading cover image not found: {0}"
+msgstr "找不到啟動背景圖片：{0}"
+
+msgid "Startup loading cover image format is invalid: {0}"
+msgstr "啟動背景圖片格式無效：{0}"
+
+msgid "The cover image width and height must each be {0} pixels or less."
+msgstr "背景圖片的寬度和高度均不得超過 {0} 像素"
+
+msgid "[SudTemplateConverter] Step 1: Copying template files from sud-default/"
+msgstr "[SudTemplateConverter] 步驟 1：從 sud-default/ 複製範本檔案"
+
+msgid "[SudTemplateConverter] ✅ Copied SUD/"
+msgstr "[SudTemplateConverter] ✅ 已複製 SUD/"
+
+msgid "{0} not found in template: {1}"
+msgstr "範本中找不到 {0}：{1}"
+
+msgid "[SudTemplateConverter] ✅ Copied {0}"
+msgstr "[SudTemplateConverter] ✅ 已複製 {0}"
+
+msgid "[SudTemplateConverter] Step 3: Replacing placeholders in main.js"
+msgstr "[SudTemplateConverter] 步驟 3：正在替換 main.js 中的預留位置"
+
+msgid "main.js not found: {0}"
+msgstr "找不到 main.js：{0}"
+
+msgid "[SudTemplateConverter] ✅ Placeholders replaced. Size: {0} -> {1}"
+msgstr "[SudTemplateConverter] ✅ 已替換預留位置。長度：{0} → {1}"
+
+msgid "[SudTemplateConverter] ✅ Copied startup loading cover: images/{0}"
+msgstr "[SudTemplateConverter] ✅ 已複製啟動背景圖片：images/{0}"
+
+msgid "[SudTemplateConverter] Step 4: Copying Build files"
+msgstr "[SudTemplateConverter] 步驟 4：正在複製 Build 檔案"
+
+msgid "Build directory not found: {0}"
+msgstr "找不到 Build 目錄：{0}"
+
+msgid "[SudTemplateConverter] ✅ Copied Build directory"
+msgstr "[SudTemplateConverter] ✅ 已複製 Build 目錄"
+
+msgid "[SudTemplateConverter] ✅ Copied remote Unity data: {0}"
+msgstr "[SudTemplateConverter] ✅ 已複製遠端 Unity 資料：{0}"
+
+msgid "SUD Build directory not found: {0}"
+msgstr "找不到 SUD Build 目錄：{0}"
+
+msgid "SUD Build file missing after copy: {0}"
+msgstr "複製後缺少 SUD Build 檔案：{0}"
+
+msgid "[SudTemplateConverter] ✅ Verified SUD Build files match WebGL Build files"
+msgstr "[SudTemplateConverter] ✅ 已確認 SUD 與 WebGL 的 Build 檔案一致"
+
+msgid "Invalid StreamingAssets relative path: {0}"
+msgstr "StreamingAssets 相對路徑無效：{0}"
+
+msgid "StreamingAssets path traversal is not allowed: {0}"
+msgstr "StreamingAssets 路徑不得指向資源目錄以外的位置：{0}"
+
+msgid "Predownload concurrency must be between 1 and 10."
+msgstr "同時預先下載的數量必須介於 1 到 10 之間。"
+
+msgid "Duplicate preload resource ID: {0}"
+msgstr "預先下載的資源 ID 重複：{0}"
+
+msgid "[SudTemplateConverter] Preload resources matched by this build ({0}):\n{1}"
+msgstr "[SudTemplateConverter] 本次建置符合預先下載條件的資源（{0} 個）：\n{1}"
+
+msgid "Enter at least one filename or relative path to preload."
+msgstr "請至少輸入一個要預先下載的檔名或相對路徑。"
+
+msgid "StreamingAssets directory not found: {0}"
+msgstr "找不到 StreamingAssets 目錄：{0}"
+
+msgid "No StreamingAssets file matches the preload pattern “{0}”."
+msgstr "StreamingAssets 中沒有符合預先下載條件「{0}」的檔案。"
+
+msgid "[SudTemplateConverter] ✅ Exported {0} in {1}"
+msgstr "[SudTemplateConverter] ✅ 已將 {0} 匯出至 {1}"
+
+msgid "[SudTemplateConverter] Found artifacts: data={0}, framework={1}, loader={2}, wasm={3}"
+msgstr "[SudTemplateConverter] 已找到建置檔案：data={0}，framework={1}，loader={2}，wasm={3}"
+
+msgid "Unexpected WebGL Build artifact name: {0}"
+msgstr "WebGL 建置檔名不符合預期：{0}"
+
+msgid "Missing WebGL Build file with suffix {0} in {1}."
+msgstr "在 {1} 中找不到以 {0} 結尾的 WebGL 建置檔案。"
+
+msgid "Expected one WebGL Build file with suffix {0} in {1}, but found {2}: {3}"
+msgstr "在 {1} 中應有一個以 {0} 結尾的 WebGL 建置檔案，實際找到 {2} 個：{3}"
+
+msgid "WebGL Build files must share a base name. Expected {0}, found {1}."
+msgstr "WebGL 建置檔案的基本名稱必須相同。預期為 {0}，實際為 {1}。"
+
+msgid "SUD Build file differs from WebGL source: {0}. Source: {1}. Target: {2}."
+msgstr "SUD 建置檔案與 WebGL 來源檔案不一致：{0}。來源：{1}。目標：{2}。"
+
+msgid "WebGL Build directory not found: {0}"
+msgstr "找不到 WebGL Build 目錄：{0}"
+
+msgid "[SudExporter] Wrote game kit config: {0}"
+msgstr "[SudExporter] 已寫入 game kit 設定：{0}"
+
+msgid "Duplicate JSON member in {0}."
+msgstr "{0} 中有重複的 JSON 欄位。"
+
+msgid "Missing {0} in {1}."
+msgstr "{1} 中缺少 {0}。"
+
+msgid "[SudExporter] Wrote SUD game kit config: {0}"
+msgstr "[SudExporter] 已寫入 SUD game kit 設定：{0}"
+
+msgid "Invalid symbols function index: {0}"
+msgstr "符號表中的函式索引無效：{0}"
+
+msgid "Duplicate symbols function index: {0}"
+msgstr "符號表中的函式索引重複：{0}"
+
+msgid "Invalid symbols value at function index: {0}"
+msgstr "符號表中函式索引 {0} 的值無效。"
+
+msgid "Function count mismatch: symbols={0}, wasm={1}."
+msgstr "函式數量不一致。符號表有 {0} 個，wasm 有 {1} 個。"
+
+msgid "Missing function index in symbols: {0}"
+msgstr "符號表中缺少函式索引：{0}"
+
+msgid "WebGL symbols file not found."
+msgstr "找不到 WebGL 符號檔案。"
+
+msgid "Symbols must be a JSON object."
+msgstr "符號表必須是 JSON 物件。"
+
+msgid "Unexpected content after the symbols object."
+msgstr "符號表物件後出現非預期的內容。"
+
+msgid "[SudExporter] WebGL Emscripten arguments: {0}"
+msgstr "[SudExporter] WebGL Emscripten 引數：{0}"
+
+msgid "[SudExporter] IL2CPP code generation: {0}"
+msgstr "[SudExporter] IL2CPP 程式碼產生模式：{0}"
+
+msgid "Cannot merge required exports into an EXPORTED_FUNCTIONS response file: {0}"
+msgstr "無法將必要的匯出項目合併至 EXPORTED_FUNCTIONS 回應檔：{0}"
+
+msgid "Unterminated quote in WebGL Emscripten arguments."
+msgstr "WebGL Emscripten 引數中的引號未成對。"
+
+msgid "WebAssembly file not found."
+msgstr "找不到 WebAssembly 檔案。"
+
+msgid "Invalid WebAssembly magic header."
+msgstr "WebAssembly 檔頭的識別碼無效。"
+
+msgid "Invalid WebAssembly section size."
+msgstr "WebAssembly 區段大小無效。"
+
+msgid "Invalid wasm name subsection size."
+msgstr "wasm 名稱子區段大小無效。"
+
+msgid "Invalid wasm import section."
+msgstr "wasm 匯入區段無效。"
+
+msgid "Invalid unsigned LEB128 value."
+msgstr "無號 LEB128 值無效。"
+
+msgid "Unsupported wasm import kind: {0}"
+msgstr "不支援的 wasm 匯入類型：{0}"
+
+msgid "Unexpected end of WebAssembly data."
+msgstr "WebAssembly 資料意外結束。"
+
+msgid "Build file changed while reading: {0}"
+msgstr "讀取期間建置檔案發生變更：{0}"
+
+msgid "Cannot migrate {0}. Keep the original asset and resave it as text with the previous plugin version."
+msgstr "無法移轉 {0}。請保留原始設定資產，並使用上一版外掛程式將其重新儲存為文字格式。"
+
+msgid "The SUD plugin is missing its Runtime directory: {0}"
+msgstr "SUD 外掛程式缺少 Runtime 目錄：{0}"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Succeeded"
+msgstr "成功"
+
+msgid "Unknown"
+msgstr "未知"

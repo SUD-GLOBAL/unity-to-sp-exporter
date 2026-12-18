@@ -1,5 +1,5 @@
 {
-  "name": "Sud.UnityExporter.Editor",
+  "name": "Sud.UnityExporter.Editor.Localization",
   "references": [],
   "includePlatforms": ["Editor"],
   "autoReferenced": true

@@ -1,4 +1,28 @@
-(function () {
+(function (module) {
+    const startupLoadingConfig = {
+        designWidth: 0,
+        designHeight: 0,
+        scaleMode: "",
+        textConfig: {
+            style: {
+                bottomRatio: 0.13,
+                heightRatio: 0.04,
+                widthRatio: 0.9,
+                color: "#ffffff",
+                fontSizeRatio: 0.026,
+            },
+        },
+        barConfig: {
+            style: {
+                horizontalMarginRatio: 0.05,
+                heightRatio: 0.018,
+                paddingRatio: 0.003,
+                bottomRatio: 0.09,
+                backgroundColor: "#07C160",
+            },
+        },
+    };
+
     // MD5 identifies exported file content; it is computed only for newly downloaded bytes.
     function dataMd5(data) {
         const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
@@ -90,7 +114,7 @@
             }).then(cleanupOldData);
         }
 
-        function abort() {
+        function dispose() {
             if (dataDownloadXhr) dataDownloadXhr.abort();
             if (restoreFetch) restoreFetch();
             if (rejectReady) rejectReady(new Error("Unity data preparation aborted"));
@@ -189,47 +213,51 @@
             });
             return preparation;
         }
-        return { prepare: prepare, abort: abort };
+        return { prepare, dispose };
     }
 
     function createStartupLoading(options) {
-        options = options || {};
-        let startupLoadingCoverUrl = options.coverUrl;
-        if (typeof startupLoadingCoverUrl !== "string" || !startupLoadingCoverUrl.trim()) {
-            throw new Error("startup loading cover image is required");
+        const startupLoadingCoverUrl = options.coverUrl;
+        const remoteDataPreparer = createRemoteDataPreparer(options.dataFile);
+
+        const loadingCanvas = sud.createCanvas();
+        let gl;
+        try {
+            gl = loadingCanvas.getContext("webgl", {
+                // Android starts with a translucent SurfaceView. Keep its pixel format during Loading.
+                alpha: true,
+                depth: false,
+                stencil: false,
+                antialias: false,
+                preserveDrawingBuffer: true,
+            });
+        } catch (error) {
+            const reason = error && (error.message || error.errMsg) || String(error);
+            throw new Error("[SUD] Loading WebGL 1 context creation failed: " + reason);
         }
-        let startupLoadingConfig = options.config || {};
-        let remoteDataPreparer = options.remoteDataPreparer || createRemoteDataPreparer(options.dataFile);
+        if (!gl) throw new Error('[SUD] Loading canvas.getContext("webgl") returned ' + gl);
+        // Runtime scales this offscreen buffer to the window when it presents each frame.
+        const maxSize = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_TEXTURE_SIZE));
+        const maxViewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+        let width = Math.max(1, window.innerWidth);
+        let height = Math.max(1, window.innerHeight);
+        const fitsDouble = width * 2 <= Math.min(maxSize, maxViewport[0]) &&
+            height * 2 <= Math.min(maxSize, maxViewport[1]);
+        const scale = fitsDouble ? 2 : 0.5;
+        loadingCanvas.width = Math.max(1, Math.floor(width * scale));
+        loadingCanvas.height = Math.max(1, Math.floor(height * scale));
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-        // The host presents native canvases, not DOM layers. Loading and Unity must share one.
-        let loadingCanvas = options.canvas;
-
-        let gl = loadingCanvas.getContext("webgl2", {
-            alpha: true,
-            depth: true,
-            stencil: true,
-            antialias: false,
-            premultipliedAlpha: false,
-            preserveDrawingBuffer: false,
-            powerPreference: "high-performance",
-        });
-        // The native host reports a zero-based ACTIVE_TEXTURE; WebGL reports TEXTURE0 + index.
-        // Detect the format once on the new context, then restore using the enum activeTexture expects.
-        const activeTextureEnumOffset = gl.getParameter(gl.ACTIVE_TEXTURE) === 0 ? gl.TEXTURE0 : 0;
-
-        let width = loadingCanvas.width;
-        let height = loadingCanvas.height;
         let currentProgress = 0;
         let targetProgress = 0;
         let progressSpeed = 0;
-        let lastRenderTime = Date.now();
-        let animationFrameId = null;
-        let resolveFinish = null;
-        let visible = false;
+        let lastRenderTime = null;
+        let frameId = null;
+        let onFinished = null;
         let dataProgress = 0;
         let unityProgress = 0;
         let dataProgressWeight = 0.7;
-        let progressVisible = false;
 
         let colorVertexShaderSource = [
             "attribute vec2 a_position;",
@@ -271,9 +299,13 @@
 
         function createProgram(vertexSource, fragmentSource) {
             let program = gl.createProgram();
-            gl.attachShader(program, createShader(gl.VERTEX_SHADER, vertexSource));
-            gl.attachShader(program, createShader(gl.FRAGMENT_SHADER, fragmentSource));
+            const vertexShader = createShader(gl.VERTEX_SHADER, vertexSource);
+            const fragmentShader = createShader(gl.FRAGMENT_SHADER, fragmentSource);
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
             gl.linkProgram(program);
+            gl.deleteShader(vertexShader);
+            gl.deleteShader(fragmentShader);
             return program;
         }
 
@@ -285,82 +317,39 @@
         let textureUv = gl.getAttribLocation(textureProgram, "a_uv");
         let vertexBuffer = gl.createBuffer();
         let uvBuffer = gl.createBuffer();
-        let vertexArray = gl.createVertexArray();
         let coverTexture = null;
-        let coverWidth = 0;
-        let coverHeight = 0;
         let disposed = false;
-        let coverImagePromise = null;
-        let coverReadyPromise = null;
 
-        function loadCoverImage() {
-            if (!coverImagePromise) {
-                coverImagePromise = new Promise(function (resolve, reject) {
-                    let image = new Image();
-                    image.onload = function () {
-                        if (disposed) {
-                            return;
-                        }
-
-                        if (image.width > startupLoadingConfig.maxCoverSize || image.height > startupLoadingConfig.maxCoverSize) {
-                            reject(new Error("startup loading cover width or height must not exceed " + startupLoadingConfig.maxCoverSize));
-                            return;
-                        }
-
-                        resolve(image);
-                    };
-                    image.onerror = function () {
-                        reject(new Error("startup loading cover load failed: " + startupLoadingCoverUrl));
-                    };
-                    image.src = startupLoadingCoverUrl;
-                });
-            }
-
-            return coverImagePromise;
-        }
-
-        loadCoverImage();
-
-        function ensureCoverReady() {
-            if (coverReadyPromise) {
-                return coverReadyPromise;
-            }
-
-            coverReadyPromise = loadCoverImage().then(function (image) {
-                coverWidth = image.width;
-                coverHeight = image.height;
+        const image = new Image();
+        image.onload = function () {
+            try {
                 coverTexture = gl.createTexture();
-                const previousTexture = gl.getParameter(gl.TEXTURE_BINDING_2D);
                 gl.bindTexture(gl.TEXTURE_2D, coverTexture);
                 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
                 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
                 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
                 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
                 gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-                gl.bindTexture(gl.TEXTURE_2D, previousTexture);
-                drawLoading(currentProgress);
-                return waitForPresentedFrame();
-            });
-
-            return coverReadyPromise;
-        }
-
-        function toClipX(x) {
-            return x / width * 2 - 1;
-        }
-
-        function toClipY(y) {
-            return 1 - y / height * 2;
-        }
+                updateCoverUvs();
+            } catch (error) {
+                if (coverTexture) gl.deleteTexture(coverTexture);
+                coverTexture = null;
+                console.warn("[SUD] Loading background upload failed: " + startupLoadingCoverUrl, error);
+            }
+        };
+        image.onerror = function () {
+            console.warn("[SUD] Loading background load failed: " + startupLoadingCoverUrl);
+        };
+        image.src = startupLoadingCoverUrl;
 
         function rectVertices(x, y, rectWidth, rectHeight) {
-            let x1 = toClipX(x);
-            let x2 = toClipX(x + rectWidth);
-            let y1 = toClipY(y);
-            let y2 = toClipY(y + rectHeight);
+            const left = x / width * 2 - 1;
+            const right = (x + rectWidth) / width * 2 - 1;
+            const top = 1 - y / height * 2;
+            const bottom = 1 - (y + rectHeight) / height * 2;
             return new Float32Array([
-                x1, y1, x2, y1, x1, y2,
-                x1, y2, x2, y1, x2, y2,
+                left, top, right, top, left, bottom,
+                left, bottom, right, top, right, bottom,
             ]);
         }
 
@@ -420,8 +409,8 @@
             };
         }
 
-        function coverUvVertices(imageWidth, imageHeight) {
-            let imageAspect = imageWidth / imageHeight;
+        function updateCoverUvs() {
+            let imageAspect = image.width / image.height;
             let canvasAspect = width / height;
             let u0 = 0;
             let u1 = 1;
@@ -429,26 +418,23 @@
             let v1 = 1;
 
             if (imageAspect > canvasAspect) {
-                let visibleWidthRatio = canvasAspect / imageAspect;
-                let cropX = (1 - visibleWidthRatio) / 2;
-                u0 = cropX;
-                u1 = 1 - cropX;
+                u0 = (1 - canvasAspect / imageAspect) / 2;
+                u1 = 1 - u0;
             } else if (imageAspect < canvasAspect) {
-                let visibleHeightRatio = imageAspect / canvasAspect;
-                let cropY = (1 - visibleHeightRatio) / 2;
-                v0 = cropY;
-                v1 = 1 - cropY;
+                v0 = (1 - imageAspect / canvasAspect) / 2;
+                v1 = 1 - v0;
             }
 
-            return new Float32Array([
+            gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
                 u0, v0, u1, v0, u0, v1,
                 u0, v1, u1, v0, u1, v1,
-            ]);
+            ]), gl.STATIC_DRAW);
         }
 
-        function drawCover() {
+        function drawCover(texture) {
             gl.useProgram(textureProgram);
-            gl.bindTexture(gl.TEXTURE_2D, coverTexture);
+            gl.bindTexture(gl.TEXTURE_2D, texture);
 
             gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
             gl.bufferData(gl.ARRAY_BUFFER, rectVertices(0, 0, width, height), gl.STREAM_DRAW);
@@ -456,7 +442,6 @@
             gl.vertexAttribPointer(texturePosition, 2, gl.FLOAT, false, 0, 0);
 
             gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
-            gl.bufferData(gl.ARRAY_BUFFER, coverUvVertices(coverWidth, coverHeight), gl.STREAM_DRAW);
             gl.enableVertexAttribArray(textureUv);
             gl.vertexAttribPointer(textureUv, 2, gl.FLOAT, false, 0, 0);
 
@@ -509,10 +494,7 @@
             let gap = size * 2;
             let totalWidth = percentText.length * charWidth + percentText.length * gap + charWidth;
             let x = rect.x + (rect.width - totalWidth) / 2;
-            let lineHeight = style.lineHeightRatio !== undefined
-                ? height * style.lineHeightRatio
-                : (style.lineHeight || style.fontSize) * scale;
-            let y = rect.y + (rect.height - lineHeight) / 2 + (lineHeight - fontSize) / 2;
+            const y = rect.y + (rect.height - fontSize) / 2;
             let color = hexToColor(style.color, 0.92);
 
             for (let i = 0; i < percentText.length; i++) {
@@ -544,64 +526,28 @@
             drawPercent(progress, textRect, textStyle, scale);
         }
 
-        function drawLoading(progress) {
-            currentProgress = progress;
-            width = gl.drawingBufferWidth;
-            height = gl.drawingBufferHeight;
-            // Unity initialization also uses this context. Restore everything this draw changes
-            // so Unity's cached bindings still match GL when its first game frame is allowed.
-            const program = gl.getParameter(gl.CURRENT_PROGRAM);
-            const vao = gl.getParameter(gl.VERTEX_ARRAY_BINDING);
-            const arrayBuffer = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
-            const activeTexture = gl.getParameter(gl.ACTIVE_TEXTURE) + activeTextureEnumOffset;
-            gl.activeTexture(gl.TEXTURE0);
-            const texture = gl.getParameter(gl.TEXTURE_BINDING_2D);
-            const sampler = gl.getParameter(gl.SAMPLER_BINDING);
-            const framebuffer = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
-            const viewport = gl.getParameter(gl.VIEWPORT);
-            const clearColor = gl.getParameter(gl.COLOR_CLEAR_VALUE);
-            const colorMask = gl.getParameter(gl.COLOR_WRITEMASK);
-            const blendSrcRgb = gl.getParameter(gl.BLEND_SRC_RGB);
-            const blendDstRgb = gl.getParameter(gl.BLEND_DST_RGB);
-            const blendSrcAlpha = gl.getParameter(gl.BLEND_SRC_ALPHA);
-            const blendDstAlpha = gl.getParameter(gl.BLEND_DST_ALPHA);
-            const blendEquationRgb = gl.getParameter(gl.BLEND_EQUATION_RGB);
-            const blendEquationAlpha = gl.getParameter(gl.BLEND_EQUATION_ALPHA);
-            const blend = gl.isEnabled(gl.BLEND);
-            const disabledCaps = [gl.DEPTH_TEST, gl.STENCIL_TEST, gl.SCISSOR_TEST, gl.CULL_FACE, gl.RASTERIZER_DISCARD];
-            const enabledCaps = disabledCaps.map(function (cap) { return gl.isEnabled(cap); });
+        function onWindowResize() {
+            if (window.innerWidth <= 0 || window.innerHeight <= 0) return;
+            if (width === window.innerWidth && height === window.innerHeight) return;
+            width = window.innerWidth;
+            height = window.innerHeight;
+            // 横竖屏切换后宽高可能互换，需要按新尺寸判断两倍缓冲区是否仍在设备限制内。
+            const fitsDouble = width * 2 <= Math.min(maxSize, maxViewport[0]) &&
+                height * 2 <= Math.min(maxSize, maxViewport[1]);
+            const scale = fitsDouble ? 2 : 0.5;
+            loadingCanvas.width = Math.max(1, Math.floor(width * scale));
+            loadingCanvas.height = Math.max(1, Math.floor(height * scale));
+            if (coverTexture) updateCoverUvs();
+        }
 
-            gl.bindVertexArray(vertexArray);
-            gl.bindSampler(0, null);
-            gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
-            disabledCaps.forEach(function (cap) { gl.disable(cap); });
-            gl.enable(gl.BLEND);
-            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-            gl.blendEquation(gl.FUNC_ADD);
-            gl.colorMask(true, true, true, true);
-            gl.viewport(0, 0, width, height);
+        function drawLoading(progress, texture) {
+            gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
             gl.clearColor(0, 0, 0, 1);
             gl.clear(gl.COLOR_BUFFER_BIT);
 
-            drawCover();
-            if (progressVisible) {
-                drawProgress(progress);
-            }
+            if (texture) drawCover(texture);
+            drawProgress(progress);
 
-            gl.useProgram(program);
-            gl.bindVertexArray(vao);
-            gl.bindBuffer(gl.ARRAY_BUFFER, arrayBuffer);
-            gl.bindTexture(gl.TEXTURE_2D, texture);
-            gl.bindSampler(0, sampler);
-            gl.activeTexture(activeTexture);
-            gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, framebuffer);
-            gl.viewport(viewport[0], viewport[1], viewport[2], viewport[3]);
-            gl.clearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]);
-            gl.colorMask(colorMask[0], colorMask[1], colorMask[2], colorMask[3]);
-            gl.blendFuncSeparate(blendSrcRgb, blendDstRgb, blendSrcAlpha, blendDstAlpha);
-            gl.blendEquationSeparate(blendEquationRgb, blendEquationAlpha);
-            if (!blend) gl.disable(gl.BLEND);
-            disabledCaps.forEach(function (cap, index) { if (enabledCaps[index]) gl.enable(cap); });
             gl.flush();
         }
 
@@ -612,116 +558,85 @@
             return Math.max(0, Math.min(1, progress));
         }
 
-        function requestAnimationFrameCompat(callback) {
-            if (typeof window.requestAnimationFrame === "function") {
-                return window.requestAnimationFrame(callback);
-            }
-            return setTimeout(callback, 16);
-        }
+        function show(onFirstFrame, onError) {
+            if (disposed || frameId !== null) return;
 
-        function cancelAnimationFrameCompat(id) {
-            if (typeof window.cancelAnimationFrame === "function") {
-                window.cancelAnimationFrame(id);
-                return;
-            }
-            clearTimeout(id);
-        }
+            function drawFrame() {
+                if (disposed) return;
+                const now = Date.now();
+                const firstFrame = lastRenderTime === null;
+                // Show 0% first, even when the cover was already cached.
+                const texture = firstFrame ? null : coverTexture;
+                // Unity initialization can block JS; resume smoothly instead of jumping over missed frames.
+                const deltaSeconds = firstFrame ? 0 : Math.min((now - lastRenderTime) / 1000, 0.05);
+                lastRenderTime = now;
+                const finishing = onFinished !== null;
+                // Leave the first 100% draw on screen for a full frame before handoff.
+                const lastFrameWasComplete = currentProgress === 1;
+                const diff = targetProgress - currentProgress;
+                // Ease the speed as well as the position, keeping it continuous across progress callbacks.
+                const desiredSpeed = Math.min(finishing ? 1 : 0.22, diff / (finishing ? 0.18 : 0.9));
+                progressSpeed += (desiredSpeed - progressSpeed) * (1 - Math.exp(-deltaSeconds / 0.15));
+                currentProgress += Math.min(diff, progressSpeed * deltaSeconds);
+                if (targetProgress - currentProgress < (finishing ? 0.001 : 0.0001)) currentProgress = targetProgress;
 
-        function waitForPresentedFrame() {
-            return new Promise(function (resolve) {
-                requestAnimationFrameCompat(function () {
-                    setTimeout(resolve, 0);
-                });
-            });
-        }
-
-        function startRenderLoop() {
-            if (!visible || disposed || animationFrameId !== null) {
-                return;
-            }
-            animationFrameId = requestAnimationFrameCompat(renderLoading);
-        }
-
-        function renderLoading() {
-            animationFrameId = null;
-            if (!visible || disposed) {
-                return;
-            }
-
-            const now = Date.now();
-            // Unity initialization can block JS; resume smoothly instead of jumping over missed frames.
-            const deltaSeconds = Math.min((now - lastRenderTime) / 1000, 0.05);
-            lastRenderTime = now;
-            const finishing = resolveFinish !== null;
-            const diff = targetProgress - currentProgress;
-            // Ease the speed as well as the position, keeping it continuous across progress callbacks.
-            const desiredSpeed = Math.min(finishing ? 1 : 0.22, diff / (finishing ? 0.18 : 0.9));
-            progressSpeed += (desiredSpeed - progressSpeed) * (1 - Math.exp(-deltaSeconds / 0.15));
-            currentProgress += Math.min(diff, progressSpeed * deltaSeconds);
-            if (targetProgress - currentProgress < (finishing ? 0.001 : 0.0001)) currentProgress = targetProgress;
-
-            drawLoading(currentProgress);
-            if (resolveFinish && currentProgress === 1) {
-                const complete = resolveFinish;
-                resolveFinish = null;
-                setTimeout(complete, 0);
-                return;
-            }
-            startRenderLoop();
-        }
-
-        function setProgressTarget(progress, immediate) {
-            if (immediate) {
-                targetProgress = progress;
-                currentProgress = progress;
-                progressSpeed = 0;
-                lastRenderTime = Date.now();
-                if (visible && !disposed) {
-                    drawLoading(currentProgress);
+                try {
+                    drawLoading(currentProgress, texture);
+                } catch (error) {
+                    frameId = null;
+                    const phase = firstFrame ? "first frame" : (finishing ? "handoff to Unity" : "loading");
+                    const reason = error && (error.message || error.errMsg) || String(error);
+                    const stack = error && typeof error.stack === "string" ? error.stack : "";
+                    const detail = stack && !stack.includes(reason) ? reason + "\n" + stack : stack || reason;
+                    onError(new Error(
+                        "Loading WebGL draw failed (" + phase + ", " + Math.round(currentProgress * 100) + "%): " + detail
+                    ));
+                    return;
                 }
-                return;
+                if (firstFrame) onFirstFrame();
+                if (finishing && lastFrameWasComplete) {
+                    frameId = null;
+                    onFinished();
+                    return;
+                }
+                frameId = requestAnimationFrame(drawFrame);
             }
-            targetProgress = Math.max(targetProgress, progress);
-            startRenderLoop();
+
+            frameId = requestAnimationFrame(drawFrame);
         }
 
         function updateProgress() {
             // Completion belongs to finish(), after Unity has successfully started.
-            setProgressTarget(Math.min(0.99, dataProgressWeight * dataProgress + (1 - dataProgressWeight) * unityProgress));
+            const progress = dataProgressWeight * dataProgress + (1 - dataProgressWeight) * unityProgress;
+            targetProgress = Math.max(targetProgress, Math.min(0.99, progress));
         }
 
+        window.addEventListener("resize", onWindowResize);
         return {
-            systemInfoContext: gl,
-            show: function () {
-                visible = true;
-                return ensureCoverReady().then(function () {
-                    startRenderLoop();
-                });
-            },
+            show: show,
             hide: function () {
                 if (disposed) {
                     return;
                 }
 
                 disposed = true;
-                visible = false;
-                if (animationFrameId !== null) {
-                    cancelAnimationFrameCompat(animationFrameId);
-                    animationFrameId = null;
+                window.removeEventListener("resize", onWindowResize);
+                image.onload = null;
+                image.onerror = null;
+                if (frameId !== null) {
+                    cancelAnimationFrame(frameId);
+                    frameId = null;
                 }
-                remoteDataPreparer.abort();
                 gl.deleteBuffer(vertexBuffer);
                 gl.deleteBuffer(uvBuffer);
-                gl.deleteVertexArray(vertexArray);
                 gl.deleteProgram(colorProgram);
                 gl.deleteProgram(textureProgram);
                 if (coverTexture) {
                     gl.deleteTexture(coverTexture);
                 }
+                remoteDataPreparer.dispose();
             },
             downloadData: function (url) {
-                progressVisible = true;
-                setProgressTarget(0, true);
                 const preparation = remoteDataPreparer.prepare(url, {
                     onCacheHit: function () {
                         dataProgressWeight = 0;
@@ -745,16 +660,14 @@
                 unityProgress = Math.max(unityProgress, clampProgress(progress));
                 updateProgress();
             },
-            finish: function () {
-                return new Promise(function (resolve) {
-                    resolveFinish = resolve;
-                    setProgressTarget(1);
-                });
+            finish: function (callback) {
+                onFinished = callback;
+                targetProgress = 1;
             },
-            abort: remoteDataPreparer.abort,
         };
     }
 
-    window.createRemoteDataPreparer = createRemoteDataPreparer;
-    window.createStartupLoading = createStartupLoading;
-})();
+    module.exports = { createStartupLoading };
+    // Legacy Runtime require() returns the value of the last expression in the script.
+    return module.exports;
+})(typeof module === "undefined" ? {} : module);
